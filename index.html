@@ -86,7 +86,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 <style>
 .rs{position:relative;padding:88px 18px 120px;background:linear-gradient(#151416,var(--bg) 120px)}
-.rs h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(46px,7vw,68px);text-align:center;margin:0;color:var(--gold2);line-height:1.1}
+.rs h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(40px,7vw,68px);text-align:center;margin:0;color:var(--gold2);line-height:1.1}
 .rs .sub{text-align:center;color:var(--mute);letter-spacing:.3em;padding-left:.3em;margin:6px 0 36px;font-size:15px}
 .card{position:relative;max-width:640px;margin:0 auto;background:linear-gradient(180deg,#26242a,#201f23);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,5vw,48px);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
 .card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(203,182,140,.12);border-radius:20px;pointer-events:none}
@@ -114,8 +114,8 @@ button,input,textarea{font:inherit;color:inherit}
 .fld input,.fld textarea{width:100%;font-size:17px;padding:14px 4px;background:transparent;border:0;border-bottom:1px solid rgba(203,182,140,.45);border-radius:0;transition:border-color .2s}
 .fld textarea{min-height:110px;resize:vertical;border:1px solid rgba(203,182,140,.35);border-radius:14px;padding:14px 16px}
 .fld input:focus,.fld textarea:focus{outline:0;border-color:var(--gold2)}
-::placeholder{color:#7d746a}
-.note{display:block;margin-top:10px;font-size:14.5px;color:var(--gold2);letter-spacing:.04em}
+::placeholder{color:#8a8075}
+#email::placeholder{font-size:15px}
 .stepper{display:flex;align-items:center;justify-content:center;gap:28px;margin:10px 0 4px}
 .stepper button{width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);background:transparent;font-size:26px;cursor:pointer;transition:background .2s}
 .stepper button:hover{background:rgba(203,182,140,.12)}
@@ -205,7 +205,7 @@ footer{text-align:center;color:#7d746a;font-size:13px;padding:0 20px 40px;letter
 </section>
 
 <main class="rs" id="rsvp">
-  <h2>Kindly Reply</h2>
+  <h2>Will You Join Us?</h2>
   <p class="sub">出席回覆</p>
   <div class="card" id="card">
     <div class="prog" id="prog"><span id="pn">01</span><div class="bar"><i id="pb"></i></div><span id="pt">07</span></div>
@@ -258,8 +258,8 @@ footer{text-align:center;color:#7d746a;font-size:13px;padding:0 20px 40px;letter
 
     <section class="step" data-k="contact">
       <p class="q" id="ctQ">喜帖要寄到哪裡？</p>
-      <p class="h">只會用來寄喜帖，不會做其他用途。</p>
-      <label class="fld" id="fEmail"><span>電子信箱</span><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" maxlength="120"><small class="note">✉︎ 填寫完表單後，會再寄送確認信到這個信箱給你</small></label>
+      <p class="h" id="ctH">只會用來寄喜帖和確認信，不會做其他用途。</p>
+      <label class="fld" id="fEmail"><span id="emailL">電子信箱</span><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="填寫後會寄確認信到這個信箱給你" maxlength="120"></label>
       <label class="fld" id="fAddr"><span>寄送地址（含郵遞區號）</span><input id="addr" type="text" autocomplete="street-address" placeholder="例如：100 台北市中正區⋯" maxlength="200"></label>
     </section>
 
@@ -360,14 +360,14 @@ setN('count',1);
 
 const wantE=()=>S.invite==='我要電子喜帖'||S.invite==='我兩個都要';
 const wantP=()=>S.invite==='我要紙本喜帖'||S.invite==='我兩個都要';
-function flow(){const f=['name','side','attend'];if(S.attend==='可以可以')f.push('count','veg','chair');f.push('invite');if(wantE()||wantP())f.push('contact');f.push('msg','review');return f}
+function flow(){const f=['name','side','attend'];if(S.attend==='可以可以')f.push('count','veg','chair');f.push('invite','contact');f.push('msg','review');return f}
 const steps=[...document.querySelectorAll('.step')];let cur='name';
 
 function check(k){
   const v=id=>$(id).value.trim();
   if(k==='name'&&!v('name'))return '請先填你的名字';
   if(['side','attend','invite'].includes(k)&&!S[k])return '請選一個選項';
-  if(k==='contact'){if(wantE()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')))return '請填寫正確的電子信箱';if(wantP()&&v('addr').length<6)return '請填寫完整的寄送地址'}
+  if(k==='contact'){const em=v('email'),ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);if(wantE()&&!em)return '要寄電子喜帖，請填寫電子信箱';if(em&&!ok)return '信箱格式好像不太對，再確認一下';if(wantP()&&v('addr').length<6)return '請填寫完整的寄送地址'}
   return '';
 }
 function show(k,sc=true){
@@ -378,8 +378,9 @@ function show(k,sc=true){
   $('pb').style.width=((i+1)/f.length*100)+'%';
   $('nav').style.display=done?'none':'flex';$('back').style.visibility=i>0?'visible':'hidden';
   $('next').textContent=k==='review'?'送出回覆':'下一步';$('err').textContent='';
-  if(k==='contact'){$('fEmail').hidden=!wantE();$('fAddr').hidden=!wantP();
-    $('ctQ').textContent=wantE()&&wantP()?'喜帖要寄到哪裡？兩種都留給我們':wantE()?'電子喜帖要寄到哪個信箱？':'紙本喜帖要寄到哪裡？'}
+  if(k==='contact'){$('fAddr').hidden=!wantP();$('emailL').textContent=wantE()?'電子信箱':'電子信箱（選填）';
+    $('ctQ').textContent=wantE()&&wantP()?'喜帖要寄到哪裡？兩種都留給我們':wantE()?'電子喜帖要寄到哪個信箱？':wantP()?'紙本喜帖要寄到哪裡？':'留個信箱給我們吧';
+    $('ctH').textContent=wantE()||wantP()?'只會用來寄喜帖和確認信，不會做其他用途。':'不想留也沒關係，直接按下一步就好。'}
   if(k==='review')renderSum();
   const inp=[...steps.find(s=>s.dataset.k===k).querySelectorAll('input,textarea')].find(x=>!x.closest('[hidden]'));
   if(!sc)return;
@@ -398,7 +399,7 @@ function rows(){
   const r=[['姓名',$('name').value.trim(),'name'],['親友',S.side,'side'],['出席',S.attend,'attend']];
   if(S.attend==='可以可以')r.push(['人數',S.count+' 位','count'],['素食',(S.veg?S.veg+' 份':'不需要')+($('diet').value.trim()?'（'+$('diet').value.trim()+'）':''),'veg'],['兒童椅',S.chair?S.chair+' 張':'不需要','chair']);
   r.push(['喜帖',S.invite,'invite']);
-  if(wantE())r.push(['信箱',$('email').value.trim(),'contact']);
+  if($('email').value.trim())r.push(['信箱',$('email').value.trim(),'contact']);
   if(wantP())r.push(['地址',$('addr').value.trim(),'contact']);
   r.push(['留言',$('msg').value.trim()||'—','msg']);return r;
 }
@@ -410,7 +411,7 @@ async function submit(){
   const yes=S.attend==='可以可以';
   const p=new URLSearchParams({name:$('name').value.trim(),side:S.side,attend:S.attend,
     count:yes?S.count:0,veg:yes?S.veg:0,diet:yes?$('diet').value.trim():'',chair:yes?S.chair:0,
-    invite:S.invite,email:wantE()?$('email').value.trim():'',addr:wantP()?$('addr').value.trim():'',msg:$('msg').value.trim()});
+    invite:S.invite,email:$('email').value.trim(),addr:wantP()?$('addr').value.trim():'',msg:$('msg').value.trim()});
   try{await fetch(API,{method:'POST',mode:'no-cors',body:p});done(yes)}
   catch(e){btn.disabled=false;btn.textContent='送出回覆';$('err').textContent='網路好像不太順，請再按一次送出。'}
 }
