@@ -72,7 +72,7 @@ button,input,textarea{font:inherit;color:inherit}
       <p class="slogan">遇傑良緣　巧遇一生</p>
       <h1 class="names">Chris <span>&amp;</span> Jamie</h1>
       <div class="date"><span>SATURDAY</span><i></i><b>2027.03.13</b><i></i><span>AT NOON</span></div>
-      <p class="venue">台北喜來登大飯店</p>
+      <p class="venue">台北喜來登大飯店・B2 福廳</p>
       <p class="intro">沒錯，我們已經結婚快兩年了！喜酒說要請、一直拖、再拖⋯⋯這次終於勤勞起來，要把欠大家的這桌補上啦！想請最重要的你們一起來吃好料、聊聊天、拍拍照，跟我們共享這份喜悅。</p>
       <a class="cta" href="#rsvp">開始回覆 <span aria-hidden="true">↓</span></a>
       <span class="due">請於 2027 年 1 月 15 日前回覆</span>
@@ -160,11 +160,24 @@ footer{text-align:center;color:#7d746a;font-size:13px;padding:0 20px 40px;letter
 .way ul{margin:8px 0 0;padding-left:1.1em}
 .way b{color:var(--ink);font-weight:700}
 .chip{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:999px;background:rgba(203,182,140,.16);color:var(--gold2);font-size:14px;letter-spacing:.06em}
+.info{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#232125,#1d1c20)}
+.info div{padding:26px 20px;text-align:center}
+.info div+div{border-left:1px solid var(--line)}
+.info span{display:block;color:var(--mute);letter-spacing:.3em;padding-left:.3em;font-size:14px;margin-bottom:8px}
+.info b{font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:.06em;color:var(--ink)}
+@media(max-width:700px){.info{grid-template-columns:1fr}.info div+div{border-left:0;border-top:1px solid var(--line)}}
 .fine{max-width:1080px;margin:18px auto 0;text-align:center;color:#857b70;font-size:13.5px}
 @media(max-width:900px){.ways{grid-template-columns:1fr}}
 </style>
 <section class="trf" id="traffic">
-  <h2>Getting There</h2>
+  <h2>The Details</h2>
+  <p class="sub">婚宴資訊</p>
+  <div class="info">
+    <div><span>日期</span><b>2027 / 3 / 13（六）</b></div>
+    <div><span>時間</span><b>12:00 入場・12:30 開席</b></div>
+    <div><span>地點</span><b>台北喜來登大飯店 B2 福廳</b></div>
+  </div>
+  <h2 style="margin-top:64px">Getting There</h2>
   <p class="sub">交通資訊</p>
   <p class="addr"><span>台北喜來登大飯店・台北市中正區忠孝東路一段 12 號</span><a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%96%9C%E4%BE%86%E7%99%BB%E5%A4%A7%E9%A3%AF%E5%BA%97" target="_blank" rel="noopener">開啟 Google 地圖 →</a></p>
   <div class="ways">
@@ -198,20 +211,20 @@ footer{text-align:center;color:#7d746a;font-size:13px;padding:0 20px 40px;letter
     <div class="prog" id="prog"><span id="pn">01</span><div class="bar"><i id="pb"></i></div><span id="pt">07</span></div>
 
     <section class="step" data-k="name">
-      <p class="q">先跟我們說，你是哪位呢？</p>
-      <p class="h">填你的名字就好，我們會用來安排座位。</p>
+      <p class="q">很開心你願意撥空回覆我們 ♡<br>想先知道，該怎麼稱呼你呢？</p>
+      <p class="h">留下你的名字，我們會好好幫你安排座位～</p>
       <label class="fld"><span>姓名</span><input id="name" type="text" autocomplete="name" placeholder="例如：王小明" maxlength="60"></label>
     </section>
 
     <section class="step" data-k="side">
       <p class="q">你是哪一方的親友？</p>
-      <p class="h">選一個最接近的就好。</p>
-      <div class="tiles" role="radiogroup" data-name="side"></div>
+      <p class="h">我們會依照這個幫你安排座位。</p>
+      <div class="tiles two" role="radiogroup" data-name="side"></div>
     </section>
 
     <section class="step" data-k="attend">
       <p class="q">3 月 13 日中午，能來嗎？</p>
-      <p class="h">台北喜來登大飯店・捷運善導寺站步行約 2 分鐘</p>
+      <p class="h">台北喜來登大飯店 B2 福廳・12:00 入場、12:30 開席</p>
       <div class="tiles two" role="radiogroup" data-name="attend"></div>
     </section>
 
@@ -277,7 +290,7 @@ footer{text-align:center;color:#7d746a;font-size:13px;padding:0 20px 40px;letter
     </div>
   </div>
 </main>
-<footer>Chris &amp; Jamie・2027.03.13・台北喜來登大飯店</footer>
+<footer>Chris &amp; Jamie・2027.03.13・台北喜來登大飯店 B2 福廳</footer>
 
 <script>
 {
@@ -323,7 +336,7 @@ B.rose(75,300,58,...IV);B.rose(155,330,44,...BL);B.rose(15,250,40,...BS);B.rose(
 /* ---------- form ---------- */
 const API='https://script.google.com/macros/s/AKfycbxdiPDhoR5RD87ViLvohlnNISA94XBOpdU62Lk-SjUrg2a6LeHgo1m-HMQ6GQyCAEhi2w/exec';
 const OPT={
-  side:[['男方親友','男方親友','Chris 這邊'],['女方親友','女方親友','Jamie 這邊'],['雙方共同朋友','雙方共同朋友','兩邊都認識']],
+  side:[['男方親友','男方親友','Chris 這邊'],['女方親友','女方親友','Jamie 這邊']],
   attend:[['可以可以','可以可以','Yes!'],['那天剛好有事沒辦法到場','那天剛好有事沒辦法到場','Next time']],
   invite:[['我要電子喜帖','我要電子喜帖'],['我要紙本喜帖','我要紙本喜帖'],['我兩個都要','我兩個都要'],['詳細狀況我都知道囉，不用再寄送','詳細狀況我都知道囉，不用再寄送']]
 };
@@ -404,7 +417,7 @@ async function submit(){
 function done(yes){
   $('doneBig').textContent=yes?'See you soon':'Thank you';
   $('doneMsg').textContent=yes?`收到！已幫你登記 ${S.count} 位，3 月 13 日中午台北喜來登見 🥂`:'收到你的祝福了，雖然這次見不到，還是很謝謝你 ♡';
-  const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Chris & Jamie 婚宴')+'&dates=20270313T040000Z/20270313T070000Z&location='+encodeURIComponent('台北喜來登大飯店，台北市中正區忠孝東路一段12號')+'&details='+encodeURIComponent('遇傑良緣　巧遇一生');
+  const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Chris & Jamie 婚宴')+'&dates=20270313T040000Z/20270313T070000Z&location='+encodeURIComponent('台北喜來登大飯店 B2 福廳，台北市中正區忠孝東路一段12號')+'&details='+encodeURIComponent('遇傑良緣　巧遇一生｜12:00 入場、12:30 開席，B2 福廳');
   const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台北喜來登大飯店');
   $('doneLinks').innerHTML=yes?`<a href="${cal}" target="_blank" rel="noopener">加到 Google 行事曆</a><a href="${map}" target="_blank" rel="noopener">查看地圖</a>`:'';
   show('done');
