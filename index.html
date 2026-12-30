@@ -46,10 +46,10 @@ button,input,textarea{font:inherit;color:inherit}
 .due{display:block;margin-top:12px;font-size:14px;color:var(--mute);letter-spacing:.12em}
 .arch{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:3/4.3;border-radius:999px 999px 18px 18px;padding:10px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
 .arch{perspective:1400px}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:999px 999px 10px 10px;display:block;filter:saturate(.92) contrast(1.02);backface-visibility:hidden;transform-origin:50% 50%}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:999px 999px 10px 10px;display:block;backface-visibility:hidden;transform-origin:50% 50%}
 .arch img.pre{opacity:0}
-.arch img.flip{transition:transform .26s cubic-bezier(.5,0,.9,.6),filter .26s}
-.arch img.flip.out{transform:rotateY(90deg);filter:brightness(1.6) saturate(.92)}
+.arch img.flip{transition:transform .26s cubic-bezier(.5,0,.9,.6)}
+.arch img.flip.out{transform:rotateY(90deg)}
 .arch img.flip.in{transition-timing-function:cubic-bezier(.1,.4,.5,1)}
 .arch::after{content:"";position:absolute;inset:-14px;border-radius:999px 999px 26px 26px;border:1px solid rgba(203,182,140,.14);pointer-events:none}
 .cap{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-family:var(--en);font-style:italic;color:var(--mute);letter-spacing:.12em;font-size:15px}
@@ -446,11 +446,11 @@ show('name',false);
     const seq=got.filter(Boolean);clearTimeout(safety);
     if(!seq.length){fin();return}
     const final=img.getAttribute('src');
-    img.src=seq[0];await w(60);fin();await w(650);
+    img.src=seq[0];await w(60);fin();await w(320);
     for(const src of [...seq.slice(1),final]){
       img.classList.add('flip','out');await w(270);
       img.classList.remove('flip');img.src=src;img.style.transform='rotateY(-90deg)';void img.offsetWidth;
-      img.classList.add('flip','in');img.classList.remove('out');img.style.transform='';await w(src===final?280:620);
+      img.classList.add('flip','in');img.classList.remove('out');img.style.transform='';await w(src===final?280:260);
       img.classList.remove('flip','in');
     }
   });
