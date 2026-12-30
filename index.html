@@ -86,7 +86,7 @@ button,input,textarea{font:inherit;color:inherit}
       <span class="due">請於 2027 年 1 月 15 日前回覆</span>
     </div>
     <figure class="arch" id="arch" style="margin:0">
-      <img class="pre" src="photo.jpg" alt="Chris 與 Jamie 的婚紗照" onerror="if(/photo\.jpg$/.test(this.src))document.getElementById('arch').remove()">
+      <img src="photo.jpg" alt="Chris 與 Jamie 的婚紗照" onerror="if(/photo\.jpg$/.test(this.src))document.getElementById('arch').remove()">
       <figcaption class="cap">— 7 years &amp; counting —</figcaption>
     </figure>
   </div>
@@ -435,24 +435,21 @@ function done(yes){
 }
 show('name',false);
 
-/* ---------- photo flip teaser ---------- */
+/* ---------- photo flip teaser: 白紗 → 古裝 → 旗袍 → 白紗 ---------- */
 (()=>{const img=document.querySelector('#arch img');if(!img)return;
-  const fin=()=>img.classList.remove('pre');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}
+  img.classList.remove('pre');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const w=ms=>new Promise(r=>setTimeout(r,ms));
   const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src});
-  const safety=setTimeout(fin,3500);
+  const final=img.getAttribute('src'),t0=performance.now();
+  const flip=async src=>{img.classList.add('flip','out');await w(270);
+    img.classList.remove('flip');img.src=src;img.style.transform='rotateY(-90deg)';void img.offsetWidth;
+    img.classList.add('flip','in');img.classList.remove('out');img.style.transform='';await w(280);img.classList.remove('flip','in')};
   Promise.all(['photo2.jpg','photo3.jpg'].map(load)).then(async got=>{
-    const seq=got.filter(Boolean);clearTimeout(safety);
-    if(!seq.length){fin();return}
-    const final=img.getAttribute('src');
-    img.src=seq[0];await w(60);fin();await w(320);
-    for(const src of [...seq.slice(1),final]){
-      img.classList.add('flip','out');await w(270);
-      img.classList.remove('flip');img.src=src;img.style.transform='rotateY(-90deg)';void img.offsetWidth;
-      img.classList.add('flip','in');img.classList.remove('out');img.style.transform='';await w(src===final?280:260);
-      img.classList.remove('flip','in');
-    }
+    const seq=got.filter(Boolean);if(!seq.length)return;
+    await w(Math.max(0,660-(performance.now()-t0)));
+    for(const src of seq){await flip(src);await w(250)}
+    await flip(final);
   });
 })();
 }
