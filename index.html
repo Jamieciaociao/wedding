@@ -446,13 +446,14 @@ show('name',false);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const w=ms=>new Promise(r=>setTimeout(r,ms));
   const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src});
-  const final=img.getAttribute('src'),t0=performance.now();
+  const final=img.getAttribute('src');let t0=performance.now();
+  const shown=img.complete?Promise.resolve():new Promise(r=>img.addEventListener('load',()=>{t0=performance.now();r()},{once:true}));
   const flip=async src=>{img.classList.add('flip','out');await w(270);
     img.classList.remove('flip');img.src=src;img.style.transform='rotateY(-90deg)';void img.offsetWidth;
     img.classList.add('flip','in');img.classList.remove('out');img.style.transform='';await w(280);img.classList.remove('flip','in')};
   Promise.all(['photo2.jpg','photo3.jpg'].map(load)).then(async got=>{
     const seq=got.filter(Boolean);if(!seq.length)return;
-    await w(Math.max(0,660-(performance.now()-t0)));
+    await shown;await w(Math.max(0,1000-(performance.now()-t0)));
     for(const src of seq){await flip(src);await w(250)}
     await flip(final);
   });
