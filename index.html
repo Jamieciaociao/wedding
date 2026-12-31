@@ -53,7 +53,11 @@ button,input,textarea{font:inherit;color:inherit}
 .arch img.flip.in{transition-timing-function:cubic-bezier(.1,.4,.5,1)}
 .arch::after{content:"";position:absolute;inset:-14px;border-radius:999px 999px 26px 26px;border:1px solid rgba(203,182,140,.14);pointer-events:none}
 .cap{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-family:var(--en);font-style:italic;color:var(--mute);letter-spacing:.12em;font-size:15px}
-@media(max-width:820px){.in{grid-template-columns:1fr;gap:64px}.arch{order:-1;width:min(300px,74vw)}.hero{padding-top:56px;padding-bottom:130px;min-height:auto}.names{font-size:clamp(50px,15vw,84px)}}
+.tease{position:absolute;top:calc(100% + 52px);left:50%;width:max-content;max-width:min(320px,86vw);margin:0;transform:translateX(-50%) rotate(-3deg);display:flex;align-items:flex-start;gap:6px;color:var(--gold2);font-size:15.5px;line-height:1.6;text-align:left}
+.tease svg{flex:none;margin-top:-14px;color:var(--gold)}
+.tease span{display:block}
+.tease b{font-weight:700;color:var(--ink)}
+@media(max-width:820px){.in{grid-template-columns:1fr;gap:128px}.arch{order:-1;width:min(300px,74vw)}.hero{padding-top:56px;padding-bottom:130px;min-height:auto}.names{font-size:clamp(50px,15vw,84px)}}
 @media(max-width:420px){.slogan{letter-spacing:.3em;padding-left:.3em}.date{gap:10px;letter-spacing:.14em}.flora.tr{width:78vw}.flora.bl{width:70vw}}
 @media(min-width:821px) and (max-height:760px){.hero{min-height:auto}}
 </style>
@@ -88,6 +92,7 @@ button,input,textarea{font:inherit;color:inherit}
     <figure class="arch" id="arch" style="margin:0">
       <img src="photo.jpg" alt="Chris 與 Jamie 的婚紗照" onerror="if(/photo\.jpg$/.test(this.src))document.getElementById('arch').remove()">
       <figcaption class="cap">— 7 years &amp; counting —</figcaption>
+      <p class="tease"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M24 32C10 30 5 20 9 6"/><path d="M4 10l5-5 4 6"/></svg><span>想看更清楚、更多的婚紗照嗎？<br><b>那就到現場來吧！</b>😆</span></p>
     </figure>
   </div>
 </header>
