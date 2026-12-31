@@ -8,6 +8,7 @@
 <meta property="og:title" content="Chris & Jamie｜婚宴出席回覆">
 <meta property="og:description" content="2027.3.13 中午・台北喜來登大飯店｜請在 1/15 前回覆">
 <meta property="og:image" content="photo.jpg">
+<link rel="preload" as="image" href="photo.jpg" fetchpriority="high">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5.2.5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5.2.5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5.2.5/400.css">
@@ -48,6 +49,7 @@ button,input,textarea{font:inherit;color:inherit}
 .arch{perspective:1400px}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:999px 999px 10px 10px;display:block;backface-visibility:hidden;transform-origin:50% 50%}
 .arch img.pre{opacity:0}
+.arch img{background:#2a282c url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA8ACgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABQYABAcCA//EACgQAAICAgIBAwQCAwAAAAAAAAECAwQAEQUhEgYTMRQyUXEiQSNCYf/EABcBAQEBAQAAAAAAAAAAAAAAAAIBAAP/xAAbEQACAwEBAQAAAAAAAAAAAAAAAQIRIRIDQf/aAAwDAQACEQMRAD8AJp6ueJFDoD/3C1LnktxeWwpxNaCJkVWTX6zgrb9wR1V0o/vOC9beCUTQ35atGn83HxgS1y0F5jHAQp32cUgbS2WSy56+Rnunth9xjxOWXrWEoa6M1WsjGdx1kxG5GxMj+BZtHJmjLDUWYLD7HnrWHKzosYY6/OZ692RptBz47zQag49vTi25G/yeOtb/ALyLx+ijPlgS3Zje+xGdR15ZSHiOgO8pcy6maL6dfu/GMvGQrHRiX/Y9tkcedFBdPQBykczRo0kRA30cmOfOQ15+AYxqPOMbyZuX8BJUzJYKVmWTUULt+hl9zfqxJBMsixb3o5rFeGjAgaCKNVI+dYE9XW6i8eFMSO2/uA+M697RKYj+9u3CW+3YzT6NSBqaNrsr85k1lz7kZUaAOavwcnlxMJPZ8crRU6ZytUywWIOyCpyYZpRgxu3j2cmGMaFOVsyXmec5CpO1ZWKpvrBkvMyWa4jmJJ3ln1d3dX9Yvj5zQScUwNtMP0Kn18h0f4jNE4ORY68dfs+PWKfoyFGqysR3jdxcSJJsb3mbdjilVjVAAIhr8ZM8IZG8cmNAZ//Z) 50% 22%/cover no-repeat}
 .arch img.flip{transition:transform .26s cubic-bezier(.5,0,.9,.6)}
 .arch img.flip.out{transform:rotateY(90deg)}
 .arch img.flip.in{transition-timing-function:cubic-bezier(.1,.4,.5,1)}
@@ -90,7 +92,7 @@ button,input,textarea{font:inherit;color:inherit}
       <span class="due">請於 2027 年 1 月 15 日前回覆</span>
     </div>
     <figure class="arch" id="arch" style="margin:0">
-      <img src="photo.jpg" alt="Chris 與 Jamie 的婚紗照" onerror="if(/photo\.jpg$/.test(this.src))document.getElementById('arch').remove()">
+      <img src="photo.jpg" fetchpriority="high" alt="Chris 與 Jamie 的婚紗照" onerror="if(/photo\.jpg$/.test(this.src))document.getElementById('arch').remove()">
       <figcaption class="cap">— 7 years &amp; counting —</figcaption>
       <p class="tease"><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M24 32C10 30 5 20 9 6"/><path d="M4 10l5-5 4 6"/></svg><span>想看更清楚、更多的婚紗照嗎？<br><b>那就到現場來吧！</b>😆</span></p>
     </figure>
