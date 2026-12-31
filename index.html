@@ -453,7 +453,7 @@ show('name',false);
     img.classList.add('flip','in');img.classList.remove('out');img.style.transform='';await w(280);img.classList.remove('flip','in')};
   Promise.all(['photo2.jpg','photo3.jpg'].map(load)).then(async got=>{
     const seq=got.filter(Boolean);if(!seq.length)return;
-    await shown;await w(Math.max(0,1000-(performance.now()-t0)));
+    await shown;await w(Math.max(0,1500-(performance.now()-t0)));
     for(const src of seq){await flip(src);await w(250)}
     await flip(final);
   });
